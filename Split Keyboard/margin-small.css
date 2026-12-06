@@ -1,0 +1,2 @@
+/* side margins narrow the keys (and the trackpad area with them); past ~32px the Backspace glyph crowds its label */
+[class*="Layout_"][class*="Layout_"] { margin-inline: 16px; }

@@ -1,0 +1,2 @@
+/* darker glass: readable over bright games */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { background: rgb(10 14 20 / 0.55) !important; backdrop-filter: blur(16px) saturate(1.2) !important; }

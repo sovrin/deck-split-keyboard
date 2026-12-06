@@ -1,0 +1,5 @@
+/* scales the board around its bottom centre; Steam measures the scaled box, so trackpad aim follows.
+   (zoom would collapse the space too, but Steam's Chromium then reports wrong key positions and aim drifts) */
+[class*="Layout_"][class*="Layout_"] { transform: scale(0.95); transform-origin: 50% 100%; }
+/* the backdrop shrinks by the same factor from the bottom, so no empty band is left above the top row */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { transform: scaleY(0.95); transform-origin: 50% 100%; }

@@ -1,0 +1,2 @@
+/* let the page continue behind the keyboard instead of being squeezed above it (menus only; in games the game is already behind) */
+:has(> .DefaultTheme > [class*="Layout_"]) { position: absolute !important; left: 0; right: 0; bottom: 0; z-index: 1000; }

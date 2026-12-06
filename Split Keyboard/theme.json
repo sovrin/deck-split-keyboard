@@ -1,0 +1,168 @@
+{
+  "name": "Split Keyboard",
+  "author": "sovrin",
+  "version": "v1.3",
+  "target": "Keyboard",
+  "manifest_version": 8,
+  "description": "Splits the on-screen keyboard into two glass halves, one per trackpad, with a staggered ergonomic gutter, rounded keycaps and a frosted backdrop.",
+  "inject": {
+    "shared.css": [
+      "SP"
+    ]
+  },
+  "patches": {
+    "Number 6": {
+      "default": "Left half",
+      "type": "dropdown",
+      "values": {
+        "Left half": {
+          "six-left.css": [
+            "SP"
+          ]
+        },
+        "Right half": {
+          "six-right.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Gutter width": {
+      "default": "Default",
+      "type": "dropdown",
+      "values": {
+        "Narrow": {
+          "gutter-narrow.css": [
+            "SP"
+          ]
+        },
+        "Default": {},
+        "Wide": {
+          "gutter-wide.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Plate": {
+      "default": "Default",
+      "type": "dropdown",
+      "values": {
+        "None": {
+          "plate-none.css": [
+            "SP"
+          ]
+        },
+        "Subtle": {
+          "plate-subtle.css": [
+            "SP"
+          ]
+        },
+        "Default": {},
+        "Strong": {
+          "plate-strong.css": [
+            "SP"
+          ]
+        },
+        "Solid": {
+          "plate-solid.css": [
+            "SP"
+          ]
+        },
+        "Solid dark": {
+          "plate-solid-dark.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Background": {
+      "default": "Frosted",
+      "type": "dropdown",
+      "values": {
+        "Clear": {
+          "bg-clear.css": [
+            "SP"
+          ]
+        },
+        "Frosted": {
+          "bg-frosted.css": [
+            "SP"
+          ]
+        },
+        "Strong blur": {
+          "bg-blur-strong.css": [
+            "SP"
+          ]
+        },
+        "Dark glass": {
+          "bg-dark.css": [
+            "SP"
+          ]
+        },
+        "Solid": {
+          "bg-solid.css": [
+            "SP"
+          ]
+        },
+        "Steam default": {}
+      }
+    },
+    "Float over page": {
+      "default": "Yes",
+      "type": "checkbox",
+      "values": {
+        "Yes": {
+          "float.css": [
+            "SP"
+          ]
+        },
+        "No": {}
+      }
+    },
+    "Size": {
+      "default": "100%",
+      "type": "dropdown",
+      "values": {
+        "100%": {},
+        "95%": {
+          "size-95.css": [
+            "SP"
+          ]
+        },
+        "90%": {
+          "size-90.css": [
+            "SP"
+          ]
+        },
+        "85%": {
+          "size-85.css": [
+            "SP"
+          ]
+        },
+        "80%": {
+          "size-80.css": [
+            "SP"
+          ]
+        }
+      }
+    },
+    "Side margins": {
+      "default": "None",
+      "type": "dropdown",
+      "values": {
+        "None": {},
+        "Small": {
+          "margin-small.css": [
+            "SP"
+          ]
+        },
+        "Medium": {
+          "margin-medium.css": [
+            "SP"
+          ]
+        }
+      }
+    }
+  }
+}

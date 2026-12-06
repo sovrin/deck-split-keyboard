@@ -1,0 +1,14 @@
+/* Number 6 on the left half: number row sticks out past T on the left, Y row sticks out past 7 on the right */
+.Row_0 > div > [data-key="6"] { margin-right: var(--splitkb-gap); border-top-right-radius: var(--splitkb-radius) !important; border-bottom-right-radius: var(--splitkb-radius) !important; }
+.Row_0 > div > [data-key="7"], .Row_1 > div > [data-key="y" i] { border-top-left-radius: var(--splitkb-radius) !important; }
+.Row_1 > div > [data-key="t" i]::before, .Row_0 > div > [data-key="7"]::after {
+  content: ""; position: absolute; width: var(--splitkb-radius); height: var(--splitkb-radius); pointer-events: none;
+}
+.Row_1 > div > [data-key="t" i]::before {
+  right: calc(-1 * var(--splitkb-radius)); top: 0;
+  background: radial-gradient(circle at 100% 100%, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
+}
+.Row_0 > div > [data-key="7"]::after {
+  left: calc(-1 * var(--splitkb-radius)); bottom: 0;
+  background: radial-gradient(circle at 0 0, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
+}

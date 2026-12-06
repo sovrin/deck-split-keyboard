@@ -1,0 +1,2 @@
+/* frosted glass instead of Steam's 70% black */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { background: rgb(10 14 20 / 0.2) !important; backdrop-filter: blur(16px) saturate(1.3) !important; }

@@ -1,0 +1,15 @@
+/* Number 6 on the right half: the gutter steps evenly down from 5|6 */
+.Row_0 > div > [data-key="5"] { margin-right: var(--splitkb-gap); border-top-right-radius: var(--splitkb-radius) !important; }
+.Row_1 > div > [data-key="t" i] { border-top-right-radius: var(--splitkb-radius) !important; }
+.Row_0 > div > [data-key="6"] { border-top-left-radius: var(--splitkb-radius) !important; border-bottom-left-radius: var(--splitkb-radius) !important; }
+.Row_0 > div > [data-key="5"]::after, .Row_1 > div > [data-key="y" i]::before {
+  content: ""; position: absolute; width: var(--splitkb-radius); height: var(--splitkb-radius); pointer-events: none;
+}
+.Row_0 > div > [data-key="5"]::after {
+  right: calc(-1 * var(--splitkb-radius)); bottom: 0;
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
+}
+.Row_1 > div > [data-key="y" i]::before {
+  left: calc(-1 * var(--splitkb-radius)); top: 0;
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
+}

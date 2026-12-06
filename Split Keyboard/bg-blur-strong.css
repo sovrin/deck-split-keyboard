@@ -1,0 +1,2 @@
+/* heavier blur: the page behind becomes pure colour */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { background: rgb(10 14 20 / 0.25) !important; backdrop-filter: blur(32px) saturate(1.4) !important; }

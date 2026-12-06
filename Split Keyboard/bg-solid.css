@@ -1,0 +1,2 @@
+/* opaque, nothing shows through */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { background: rgb(18 21 27) !important; backdrop-filter: none !important; }

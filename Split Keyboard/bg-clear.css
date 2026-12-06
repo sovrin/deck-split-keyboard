@@ -1,0 +1,2 @@
+/* no backdrop at all */
+:has(> .DefaultTheme > [class*="Layout_"]) > :not(.DefaultTheme) { background: transparent !important; backdrop-filter: none !important; }
