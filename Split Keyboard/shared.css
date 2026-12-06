@@ -1,43 +1,26 @@
 /* Split Keyboard: two glass halves, one per trackpad.
    Keys are selected by Steam's own data-key / Row_N names (no hashed classes), so this survives Steam updates.
+   Where the split falls is set by the "Bigger half" option (side-right.css / side-left.css).
    Options (CSS Loader patches) override the --splitkb-* variables with a doubled selector for higher specificity. */
 [class*="Layout_"] {
-  --splitkb-gap: 56px;
-  --splitkb-space-grow: 3.084;                  /* bottom row: space ends flush with B (tuned per gutter width) */
+  --splitkb-gap-n: 56;                          /* gutter width in px, unitless so the side files can fit the space bar to it */
+  --splitkb-gap: calc(var(--splitkb-gap-n) * 1px);
   --splitkb-plate: rgb(124 136 160 / 0.22);     /* glass plate showing between the keys */
   --splitkb-radius: 9px;                        /* concentric with the 7px keycaps + 2px plate padding */
+  container-type: inline-size;                 /* 100cqw = row width, for the side files' step corners */
   background: transparent !important;
 }
 [class*="Layout_"] [class*="Row_"] > div > [data-key] { background: var(--splitkb-plate); padding: 2px !important; }
 [class*="Layout_"] [class*="Row_"] > div > [data-key] > [class*="KeyTheme_"],
 [class*="Layout_"] .Row_4 > div > [data-key=" "] > * { border-radius: 7px; }
 
-/* the split: rows 1-4 (row 0 depends on the "Number 6" option) */
-.Row_1 > div > [data-key="t" i],
-.Row_2 > div > [data-key="g" i],
-.Row_3 > div > [data-key="b" i],
-.Row_4 > div > [data-key=" "] { margin-right: var(--splitkb-gap); }
+/* bottom row: equal keys, the space bar grows to end flush with the last left-hand key above it */
 .Row_4 > div > [data-key] { flex: 1 1 0 !important; }
-.Row_4 > div > [data-key=" "] { flex-grow: var(--splitkb-space-grow) !important; }
+.Row_4 > div > [data-key=" "] { flex-grow: var(--splitkb-space-grow) !important; margin-right: var(--splitkb-gap); }
 
-/* plate corners shared by both number-row variants */
-.Row_0 > div > [data-key="`"] { border-top-left-radius: var(--splitkb-radius) !important; }
-.Row_0 > div > [data-key="Backspace"],
-.Row_2 > div > [data-key="g" i], .Row_3 > div > [data-key="b" i] { border-top-right-radius: var(--splitkb-radius) !important; }
-.Row_1 > div > [data-key="y" i], .Row_2 > div > [data-key="h" i],
+/* outer plate corners */
+/* first key of the number row, by position: CSS Loader escapes backticks, so [data-key] with that character never matches */
+.Row_0 > div:first-child > [data-key] { border-top-left-radius: var(--splitkb-radius) !important; }
+.Row_0 > div > [data-key="Backspace"] { border-top-right-radius: var(--splitkb-radius) !important; }
 .Row_4 > div > [data-key="SwitchKeys_Steam"], .Row_4 > div > [data-key="ArrowLeft"] { border-bottom-left-radius: var(--splitkb-radius) !important; }
 .Row_4 > div > [data-key=" "], .Row_4 > div > [data-key="VKClose"] { border-bottom-right-radius: var(--splitkb-radius) !important; }
-
-/* inner (concave) steps: quarter-circle fillets in plate colour, sitting in the empty gutter corner */
-.Row_1 > div > [data-key="t" i]::after, .Row_2 > div > [data-key="g" i]::after,
-.Row_2 > div > [data-key="h" i]::before, .Row_3 > div > [data-key="n" i]::before {
-  content: ""; position: absolute; width: var(--splitkb-radius); height: var(--splitkb-radius); pointer-events: none;
-}
-.Row_1 > div > [data-key="t" i]::after, .Row_2 > div > [data-key="g" i]::after {
-  right: calc(-1 * var(--splitkb-radius)); bottom: 0;
-  background: radial-gradient(circle at 100% 0, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
-}
-.Row_2 > div > [data-key="h" i]::before, .Row_3 > div > [data-key="n" i]::before {
-  left: calc(-1 * var(--splitkb-radius)); top: 0;
-  background: radial-gradient(circle at 0 100%, transparent calc(var(--splitkb-radius) - 0.5px), var(--splitkb-plate) var(--splitkb-radius));
-}

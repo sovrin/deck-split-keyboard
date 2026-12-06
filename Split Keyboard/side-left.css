@@ -1,0 +1,45 @@
+/* Bigger half: left. Split moves one key right (between 7/8, Y/U, H/J, N/M), for left-handed typing.
+   gutter after 7 y h n | space; staircase: row 0 sticks out past row 1, rows 2 and 3 step back out */
+[class*="Layout_"][class*="Layout_"] {
+  --splitkb-space-grow: calc(4.4422 + (var(--splitkb-gap-n) - 56) * -0.0007);  /* space ends flush with n (fitted on the Deck per gutter width) */
+  /* Steam gives every letter key the same share of what Caps/Enter leave over, so row 2 would miss row 0's edge by a pixel or two:
+     moving flex-basis between row 2's halves lines h up with 7. Row 0/1 steps are shallower than two radii, so their corners shrink to half the step.
+     Fitted from Steam's modifier widths (% of the row: grave 3.3, Tab 7, Caps 9.4, Backspace/Enter 11.7); refit if Steam changes them */
+  --splitkb-row2-shift: calc(0.16389% - 0.01389 * var(--splitkb-gap) - 0.11111px);
+  --splitkb-step-r: clamp(0px, 1.48013cqw - 0.0609 * var(--splitkb-gap) - 1.41026px, var(--splitkb-radius));
+}
+.Row_0 > div > [data-key="7" i], .Row_1 > div > [data-key="y" i], .Row_2 > div > [data-key="h" i], .Row_3 > div > [data-key="n" i] { margin-right: var(--splitkb-gap); }
+.Row_2 > div > :is([data-key="a" i], [data-key="s" i], [data-key="d" i], [data-key="f" i], [data-key="g" i], [data-key="h" i]) { flex-basis: max(0px, var(--splitkb-row2-shift)) !important; }
+.Row_2 > div > :is([data-key="j" i], [data-key="k" i], [data-key="l" i], [data-key=";" i], [data-key="'" i]) { flex-basis: max(0px, -1 * var(--splitkb-row2-shift)) !important; }
+
+/* convex plate corners at the gutter */
+.Row_0 > div > [data-key="7" i] { border-top-right-radius: var(--splitkb-radius) !important; border-bottom-right-radius: var(--splitkb-step-r) !important; }
+.Row_2 > div > [data-key="h" i] { border-top-right-radius: var(--splitkb-step-r) !important; }
+.Row_3 > div > [data-key="n" i] { border-top-right-radius: var(--splitkb-radius) !important; }
+.Row_0 > div > [data-key="8" i] { border-top-left-radius: var(--splitkb-radius) !important; }
+.Row_1 > div > [data-key="u" i] { border-top-left-radius: var(--splitkb-step-r) !important; border-bottom-left-radius: var(--splitkb-step-r) !important; }
+.Row_2 > div > [data-key="j" i] { border-bottom-left-radius: var(--splitkb-radius) !important; }
+
+/* concave steps: quarter-circle fillets in plate colour, sitting in the empty gutter corner (a mask cuts the square to the curve) */
+.Row_1 > div > [data-key="y" i]::before, .Row_1 > div > [data-key="y" i]::after, .Row_2 > div > [data-key="h" i]::after, .Row_0 > div > [data-key="8" i]::after, .Row_2 > div > [data-key="j" i]::before, .Row_3 > div > [data-key="m" i]::before {
+  content: ""; position: absolute; width: var(--splitkb-fillet-r); height: var(--splitkb-fillet-r); pointer-events: none;
+  background: var(--splitkb-plate); -webkit-mask-image: var(--splitkb-fillet); mask-image: var(--splitkb-fillet);
+  --splitkb-fillet-r: var(--splitkb-step-r);
+}
+.Row_2 > div > [data-key="h" i]::after, .Row_3 > div > [data-key="m" i]::before { --splitkb-fillet-r: var(--splitkb-radius); }
+.Row_1 > div > [data-key="y" i]::before {
+  right: calc(-1 * var(--splitkb-fillet-r)); top: 0;
+  --splitkb-fillet: radial-gradient(circle at 100% 100%, transparent calc(var(--splitkb-fillet-r) - 0.5px), #000 var(--splitkb-fillet-r));
+}
+.Row_1 > div > [data-key="y" i]::after, .Row_2 > div > [data-key="h" i]::after {
+  right: calc(-1 * var(--splitkb-fillet-r)); bottom: 0;
+  --splitkb-fillet: radial-gradient(circle at 100% 0, transparent calc(var(--splitkb-fillet-r) - 0.5px), #000 var(--splitkb-fillet-r));
+}
+.Row_0 > div > [data-key="8" i]::after {
+  left: calc(-1 * var(--splitkb-fillet-r)); bottom: 0;
+  --splitkb-fillet: radial-gradient(circle at 0 0, transparent calc(var(--splitkb-fillet-r) - 0.5px), #000 var(--splitkb-fillet-r));
+}
+.Row_2 > div > [data-key="j" i]::before, .Row_3 > div > [data-key="m" i]::before {
+  left: calc(-1 * var(--splitkb-fillet-r)); top: 0;
+  --splitkb-fillet: radial-gradient(circle at 0 100%, transparent calc(var(--splitkb-fillet-r) - 0.5px), #000 var(--splitkb-fillet-r));
+}

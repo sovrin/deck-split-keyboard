@@ -8,13 +8,15 @@ A [CSS Loader](https://github.com/DeckThemes/SDH-CssLoader) theme for the Steam 
 
 | Option | Choices |
 |---|---|
-| Number 6 | Left half (default), Right half |
+| Bigger half | Right (default), Left |
 | Gutter width | Narrow, Default, Wide |
 | Plate (between the keys) | None, Subtle, Default, Strong, Solid, Solid dark |
 | Background | Clear, Frosted (default), Strong blur, Dark glass, Solid, Steam default |
 | Float over page | Yes (default), No |
 | Size | 100% (default), 95%, 90%, 85%, 80% |
 | Side margins | None (default), Small, Medium |
+
+**Bigger half** picks the side that holds most of the keys. Right is the classic split between T and Y. Left moves the split one key over (between 7/8, Y/U, H/J and N/M) for left-handed typing.
 
 Size and side margins shrink the trackpad area along with the keys, so trackpad aim stays lined up.
 

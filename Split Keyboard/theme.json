@@ -11,17 +11,17 @@
     ]
   },
   "patches": {
-    "Number 6": {
-      "default": "Left half",
+    "Bigger half": {
+      "default": "Right",
       "type": "dropdown",
       "values": {
-        "Left half": {
-          "six-left.css": [
+        "Right": {
+          "side-right.css": [
             "SP"
           ]
         },
-        "Right half": {
-          "six-right.css": [
+        "Left": {
+          "side-left.css": [
             "SP"
           ]
         }
