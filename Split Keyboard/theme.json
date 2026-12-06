@@ -1,7 +1,7 @@
 {
   "name": "Split Keyboard",
   "author": "sovrin",
-  "version": "v1.3",
+  "version": "v1.0",
   "target": "Keyboard",
   "manifest_version": 8,
   "description": "Splits the on-screen keyboard into two glass halves, one per trackpad, with a staggered ergonomic gutter, rounded keycaps and a frosted backdrop.",
